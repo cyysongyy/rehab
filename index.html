@@ -22,7 +22,6 @@
       background:var(--bg); color:var(--text);
       padding-bottom:80px; -webkit-tap-highlight-color:transparent;
     }
-
     /* ── Header ── */
     .app-header {
       background:var(--blue); color:#fff;
@@ -36,7 +35,6 @@
       padding:4px 10px; font-size:11px; font-weight:700;
       display:none; text-align:center; max-width:160px;
     }
-
     /* ── Tab nav ── */
     .tab-nav {
       display:flex; background:#fff;
@@ -49,7 +47,6 @@
       color:var(--sub); cursor:pointer;
     }
     .tab-btn.active { color:var(--blue); border-bottom:3px solid var(--blue); margin-bottom:-2px; }
-
     /* ── Cards ── */
     .tab-pane { display:none; padding:10px; }
     .tab-pane.show { display:block; }
@@ -63,7 +60,6 @@
       font-size:11px; font-weight:700; color:var(--sub);
       text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;
     }
-
     /* ── Mode buttons ── */
     .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .btn-mode {
@@ -75,14 +71,12 @@
     .btn-mode small { font-size:10px; font-weight:500; opacity:.85; display:block; }
     .btn-mode.active { border-color:#fff; opacity:1; box-shadow:0 0 0 3px rgba(0,0,0,0.18); transform:scale(1.03); }
     .btn-mode.span2 { grid-column:span 2; }
-
     /* ── Mode tip ── */
     .mode-tip {
       background:#eff6ff; border-left:3px solid var(--blue);
       padding:8px 10px; border-radius:0 8px 8px 0;
       font-size:12px; color:#1e40af; margin-bottom:10px; min-height:32px;
     }
-
     /* ── Settings row ── */
     .settings-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px; }
     .setting-item label {
@@ -94,7 +88,6 @@
       padding:8px 4px; text-align:center; font-size:14px;
       font-weight:600; background:#f8fafc;
     }
-
     /* ── Circular timer ── */
     .timer-wrap { display:flex; flex-direction:column; align-items:center; margin:4px 0 8px; }
     .timer-svg { width:176px; height:176px; }
@@ -106,7 +99,6 @@
     }
     .timer-text { font-size:36px; font-weight:800; font-variant-numeric:tabular-nums; fill:var(--text); }
     .timer-mode-lbl { font-size:12px; fill:var(--sub); font-weight:600; }
-
     /* ── Hint box ── */
     .hint-box {
       text-align:center; background:#f0f9ff; padding:10px;
@@ -115,7 +107,6 @@
       display:flex; align-items:center; justify-content:center; transition:all .2s;
     }
     .hint-box.flash { background:#dbeafe; transform:scale(1.02); }
-
     /* ── Controls ── */
     .ctrl-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px; }
     .btn-ctrl {
@@ -123,7 +114,6 @@
       color:#fff; font-weight:700; font-size:14px; cursor:pointer;
     }
     .btn-ctrl:active { opacity:.75; }
-
     /* ── Session info ── */
     .session-row {
       display:flex; justify-content:space-around;
@@ -132,7 +122,6 @@
     .session-item { text-align:center; }
     .s-lbl { font-size:10px; color:var(--sub); font-weight:600; }
     .s-val { font-size:18px; font-weight:800; color:var(--blue); }
-
     /* ── Set counter ── */
     .set-row {
       display:flex; align-items:center; justify-content:center;
@@ -144,14 +133,12 @@
       background:var(--blue); color:#fff; font-size:22px; font-weight:700;
       cursor:pointer; display:flex; align-items:center; justify-content:center;
     }
-
     /* ── AI box ── */
     .ai-box {
       background:#fffbeb; border:1.5px solid var(--orange);
       padding:12px; border-radius:12px; margin-top:8px; display:none;
     }
     .ai-box p { margin:0; font-size:13px; color:#92400e; font-weight:600; white-space:pre-line; }
-
     /* ── Check-in tab ── */
     .slider-wrap { margin:10px 0; }
     .slider-wrap .sl-label {
@@ -177,7 +164,6 @@
       background:var(--orange); color:#fff; font-size:16px; font-weight:700;
       cursor:pointer; margin-top:8px;
     }
-
     /* ── Stats tab ── */
     .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
     .stat-card {
@@ -208,7 +194,6 @@
   </style>
 </head>
 <body>
-
 <!-- ── APP HEADER ────────────────────────────────────── -->
 <div class="app-header">
   <div>
@@ -217,68 +202,62 @@
   </div>
   <div id="slotBadge" class="slot-badge"></div>
 </div>
-
 <!-- ── TAB NAV ───────────────────────────────────────── -->
 <nav class="tab-nav">
   <button class="tab-btn active" data-tab="train"   onclick="showTab('train')">🏋️ Training</button>
   <button class="tab-btn"        data-tab="checkin" onclick="showTab('checkin')">📋 Check-in</button>
   <button class="tab-btn"        data-tab="stats"   onclick="showTab('stats')">📊 Stats</button>
 </nav>
-
 <!-- ══════════════════════════════════════════════════
      TAB 1 · 訓練 TRAINING
 ════════════════════════════════════════════════════ -->
 <div id="tab-train" class="tab-pane show">
-
   <!-- Mode selection -->
   <div class="card">
     <div class="card-title">Training Mode</div>
     <div class="mode-grid">
-      <button class="btn-mode active" data-mode="LEG"      style="background:var(--green)"  onclick="selectMode('LEG')">Leg Lift<small>Foot Drop Rehab</small></button>
+      <button class="btn-mode"        data-mode="LEG"      style="background:var(--green)"  onclick="selectMode('LEG')">Leg Lift<small>Foot Drop Rehab</small></button>
       <button class="btn-mode"        data-mode="CORE"     style="background:var(--blue)"   onclick="selectMode('CORE')">Core<small>Spine Protection</small></button>
       <button class="btn-mode"        data-mode="SHOULDER" style="background:var(--orange)" onclick="selectMode('SHOULDER')">Shoulder Y<small>Neck & Shoulder</small></button>
-      <button class="btn-mode"        data-mode="WALK"     style="background:var(--purple)" onclick="selectMode('WALK')">Walk Beat<small>Walking Rehab</small></button>
+      <button class="btn-mode active" data-mode="WALK"     style="background:var(--purple)" onclick="selectMode('WALK')">Walk Beat<small>Walking Rehab</small></button>
       <button class="btn-mode span2"  data-mode="DUMBBELL" style="background:var(--teal)"   onclick="selectMode('DUMBBELL')">Dumbbell<small>Light Weight Training</small></button>
     </div>
   </div>
-
   <!-- Timer card -->
   <div class="card">
-    <div class="mode-tip" id="modeTip">💡 Keep foot flexed throughout. Stop if sharp ankle pain.</div>
-
+    <div class="mode-tip" id="modeTip">💡 Supportive shoes essential. Steady pace. (Walking Rehab)</div>
     <div class="settings-row">
-      <div class="setting-item"><label>Minutes</label><input type="number" id="minIn" value="3" min="1" max="60" onchange="onMinChange()"></div>
+      <!-- ★ 預設 30 分鐘 -->
+      <div class="setting-item"><label>Minutes</label><input type="number" id="minIn" value="30" min="1" max="60" onchange="onMinChange()"></div>
       <div class="setting-item">
         <label>Sound Cue</label>
         <select id="sndIn">
+          <!-- ★ Wood 排第一 = 預設選中 -->
           <option value="wood">🔔 Wood</option>
           <option value="vibrate">📳 Tap</option>
           <option value="voice">🗣 Voice</option>
           <option value="off">🔇 Off</option>
         </select>
       </div>
-      <div class="setting-item"><label id="labelBpmInt">Interval(s)</label><input type="number" id="bpmIn" value="15" min="1"></div>
+      <!-- ★ 預設 BPM 102，label 顯示 BPM (Walk Beat 預設模式) -->
+      <div class="setting-item"><label id="labelBpmInt">BPM</label><input type="number" id="bpmIn" value="102" min="1"></div>
     </div>
-
     <!-- Circular SVG timer -->
     <div class="timer-wrap">
       <svg class="timer-svg" viewBox="0 0 200 200">
         <circle class="ring-bg"   cx="100" cy="100" r="80"/>
         <circle class="ring-prog" cx="100" cy="100" r="80" id="ringProg"
-          stroke-dasharray="502.655" stroke-dashoffset="0" stroke="#16a34a"/>
-        <text class="timer-text" x="100" y="103" text-anchor="middle" dominant-baseline="middle" id="timerDisp">03:00</text>
-        <text class="timer-mode-lbl" x="100" y="128" text-anchor="middle" id="timerModeLbl">Leg Lift</text>
+          stroke-dasharray="502.655" stroke-dashoffset="0" stroke="#7c3aed"/>
+        <text class="timer-text" x="100" y="103" text-anchor="middle" dominant-baseline="middle" id="timerDisp">30:00</text>
+        <text class="timer-mode-lbl" x="100" y="128" text-anchor="middle" id="timerModeLbl">Walk Beat</text>
       </svg>
     </div>
-
     <div class="hint-box" id="hint">Ready to Start</div>
-
     <div class="ctrl-row">
       <button class="btn-ctrl" style="background:var(--blue)"   onclick="start()">▶ Start</button>
       <button class="btn-ctrl" style="background:var(--orange)" onclick="pauseAndSave()">⏸ Pause</button>
       <button class="btn-ctrl" style="background:var(--red)"    onclick="reset()">↺ Reset</button>
     </div>
-
     <!-- Session stats row -->
     <div class="session-row">
       <div class="session-item">
@@ -289,14 +268,13 @@
         <div class="s-lbl">Session KM</div>
         <div class="s-val" id="sessionKm" style="color:var(--purple)">0.00</div>
       </div>
-      <div class="session-item" id="setsItem">
+      <div class="session-item" id="setsItem" style="visibility:hidden">
         <div class="s-lbl">Sets</div>
         <div class="s-val" id="setsDisplay">0</div>
       </div>
     </div>
-
-    <!-- Set counter (exercise modes only) -->
-    <div id="setCounterRow" class="set-row">
+    <!-- Set counter (exercise modes only) — hidden for WALK default -->
+    <div id="setCounterRow" class="set-row" style="display:none">
       <button class="btn-set" onclick="changeSets(-1)">−</button>
       <div style="text-align:center">
         <div class="set-count"><span id="setsVal">0</span></div>
@@ -304,14 +282,11 @@
       </div>
       <button class="btn-set" onclick="changeSets(1)">+</button>
     </div>
-
-    <!-- Today's walk km (shown for WALK mode) -->
-    <div id="walkTodayRow" style="display:none;text-align:center;padding:6px 0;font-weight:700;color:var(--purple)">
+    <!-- Today's walk km — visible for WALK default -->
+    <div id="walkTodayRow" style="text-align:center;padding:6px 0;font-weight:700;color:var(--purple)">
       Today Total: <span id="totalKm">0.00</span> km
     </div>
-
     <div class="ai-box" id="exAiBox"><p id="exAiText"></p></div>
-
     <!-- Apple Health export (walk mode only, shown after save) -->
     <button id="healthBtn" onclick="sendToAppleHealth()"
       style="display:none;width:100%;margin-top:8px;border:none;border-radius:12px;
@@ -326,27 +301,22 @@
     </div>
   </div>
 </div>
-
 <!-- ══════════════════════════════════════════════════
      TAB 2 · 打卡 CHECK-IN
 ════════════════════════════════════════════════════ -->
 <div id="tab-checkin" class="tab-pane">
-
   <div class="card">
     <div class="card-title">📋 Morning Check-in</div>
-
     <div class="slider-wrap">
       <div class="sl-label">😣 Pain <span id="painVal" style="color:var(--red)">0</span><span style="color:var(--sub);font-size:12px;">/10</span></div>
       <input type="range" id="painSlider" min="0" max="10" value="0"
         oninput="document.getElementById('painVal').textContent=this.value; colorPainVal(this.value)">
     </div>
-
     <div class="slider-wrap">
       <div class="sl-label">⚡ Energy <span id="energyVal" style="color:var(--green)">5</span><span style="color:var(--sub);font-size:12px;">/10</span></div>
       <input type="range" id="energySlider" min="1" max="10" value="5"
         oninput="document.getElementById('energyVal').textContent=this.value">
     </div>
-
     <div style="margin-top:12px">
       <div style="font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px">❤️ Blood Pressure</div>
       <div class="bp-row">
@@ -355,14 +325,11 @@
         <div><label>Pulse</label><input type="number" id="bpPulse" placeholder="70"></div>
       </div>
     </div>
-
     <div><div style="font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px">📝 Notes</div>
     <textarea id="checkNotes" placeholder="How are you feeling today..."></textarea></div>
-
     <button class="btn-submit" id="checkinBtn" onclick="submitCheckin()">✅ Submit &amp; Get AI Advice</button>
     <div class="ai-box" id="checkinAiBox" style="margin-top:10px"><p id="checkinAiText"></p></div>
   </div>
-
   <!-- Quick BP log -->
   <div class="card">
     <div class="card-title">⚡ Quick BP Log</div>
@@ -375,20 +342,17 @@
     <div class="ai-box" id="bpAiBox" style="margin-top:8px"><p id="bpAiText"></p></div>
   </div>
 </div>
-
 <!-- ══════════════════════════════════════════════════
      TAB 3 · 統計 STATS
 ════════════════════════════════════════════════════ -->
 <div id="tab-stats" class="tab-pane">
   <button class="btn-refresh" onclick="refreshStats()">🔄 Refresh</button>
-
   <!-- Summary cards -->
   <div class="stats-grid">
     <div class="stat-card"><div class="stat-val" id="sTodayMin" style="color:var(--blue)">--</div><div class="stat-lbl">Today Min</div></div>
     <div class="stat-card"><div class="stat-val" id="sTodayKm"  style="color:var(--purple)">--</div><div class="stat-lbl">Today KM</div></div>
     <div class="stat-card"><div class="stat-val" id="sWeekMin"  style="color:var(--green)">--</div><div class="stat-lbl">Week Min</div></div>
   </div>
-
   <!-- Latest status -->
   <div class="card">
     <div class="card-title">Latest Status</div>
@@ -410,26 +374,22 @@
     </div>
     <div class="insight-box" id="aiInsightBox">Loading...</div>
   </div>
-
   <!-- 7-day exercise chart -->
   <div class="card">
     <div class="card-title">📈 7-Day Exercise Trend — Minutes + Walk KM</div>
     <canvas id="exChart"></canvas>
   </div>
-
   <!-- 7-day pain/energy chart -->
   <div class="card">
     <div class="card-title">📉 7-Day Pain / Energy Trend</div>
     <canvas id="painChart"></canvas>
   </div>
-
   <!-- Per-mode breakdown -->
   <div class="card">
     <div class="card-title">💪 This Week by Mode</div>
     <div id="modeBreakdown" style="min-height:30px;padding:4px 0">Loading...</div>
   </div>
 </div>
-
 <!-- ═══════════════════════════════════════
      JAVASCRIPT
 ══════════════════════════════════════════ -->
@@ -438,6 +398,8 @@
 const CIRCUMFERENCE = 502.655; // 2π × 80
 const STRIDE_M      = 0.65;
 const SAVE_KEY      = 'rehab_r5_v2';
+const DEFAULT_BPM   = 102;       // ★ Walk Beat 預設 BPM
+const DEFAULT_MINS  = 30;        // ★ 預設 30 分鐘
 
 const MODE_META = {
   LEG:      { color:'#16a34a', label:'Leg Lift',    tip:'💡 Keep foot flexed throughout. Stop if sharp ankle pain. (Foot Drop Rehab)',  cues:['Inhale — Lift!','Exhale — Lower slowly.'] },
@@ -448,11 +410,12 @@ const MODE_META = {
 };
 
 // ── State ──────────────────────────────────────────────────────
-let currentMode    = 'LEG';
-let totalSeconds   = 180;
-let remain         = 180;
-let sessionElapsed = 0;   // seconds run so far in this session
+let currentMode    = 'WALK';                   // ★ 預設 Walk Beat
+let totalSeconds   = DEFAULT_MINS * 60;        // ★ 1800
+let remain         = DEFAULT_MINS * 60;        // ★ 1800
+let sessionElapsed = 0;
 let running        = false;
+let wasRunning     = false;   // ★ 重開後需恢復
 let timer          = null;
 let beatTimer      = null;
 let steps          = 0;
@@ -460,6 +423,7 @@ let cueIdx         = 0;
 let setsCompleted  = 0;
 let audioCtx       = null;
 let charts         = {};
+let hiddenAt       = 0;       // ★ 背景時記錄時間戳
 
 // ── Helpers ────────────────────────────────────────────────────
 const userName = () => localStorage.getItem('rehab_name') || 'Young';
@@ -472,7 +436,6 @@ function getCurrentSlot() {
   if (t >= 1260 && t < 1290) return '💧 Water Therapy 21:00–21:30';
   return null;
 }
-
 function updateSlotBadge() {
   const el = document.getElementById('slotBadge');
   const slot = getCurrentSlot();
@@ -500,10 +463,9 @@ function selectMode(m) {
   document.getElementById('modeTip').textContent = meta.tip;
   document.getElementById('ringProg').style.stroke = meta.color;
   document.getElementById('timerModeLbl').textContent = meta.label;
-
   const isWalk = m === 'WALK';
   document.getElementById('labelBpmInt').textContent = isWalk ? 'BPM' : 'Interval(s)';
-  document.getElementById('bpmIn').value = isWalk ? 90 : 15;
+  document.getElementById('bpmIn').value = isWalk ? DEFAULT_BPM : 15;
   document.getElementById('setCounterRow').style.display  = isWalk ? 'none' : 'flex';
   document.getElementById('walkTodayRow').style.display   = isWalk ? 'block' : 'none';
   document.getElementById('walkKmItem').style.visibility  = isWalk ? 'visible' : 'hidden';
@@ -519,7 +481,6 @@ function changeSets(delta) {
 }
 
 // ── iOS detection ─────────────────────────────────────────────
-// navigator.vibrate() is NOT supported on iOS — we use a tap sound instead.
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
 // ── Audio ──────────────────────────────────────────────────────
@@ -527,8 +488,6 @@ function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
-
-// 🔔 WOOD — low thump (Web Audio, works on all platforms)
 function playWood() {
   if (!audioCtx) return;
   const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -539,12 +498,8 @@ function playWood() {
   g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
   o.start(); o.stop(audioCtx.currentTime + 0.1);
 }
-
-// 📳 TAP — double-click sound used on iPhone (vibrate API not available on iOS)
-//          On Android: physical vibrate. On iPhone: short tap sound via Web Audio.
 function playTap() {
   if (IS_IOS) {
-    // iOS fallback: two short high-pitched clicks
     if (!audioCtx) return;
     [0, 0.11].forEach(delay => {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -557,32 +512,20 @@ function playTap() {
       o.stop(audioCtx.currentTime + delay + 0.06);
     });
   } else {
-    // Android / others: physical vibration
     if (navigator.vibrate) navigator.vibrate(200);
   }
 }
-
-// 🗣 VOICE — speech synthesis with iOS quirk fixes
-// iOS Safari stops speechSynthesis after ~15s in a setInterval. We keep it alive.
 let _speechTimer = null;
-
 function speak(text) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  // iOS requires a small delay after cancel() before the next speak() works
   const delay = IS_IOS ? 80 : 0;
   setTimeout(() => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang   = 'en-US';
-    u.rate   = 0.92;
-    u.pitch  = 1.0;
-    u.volume = 1.0;
+    u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1.0; u.volume = 1.0;
     window.speechSynthesis.speak(u);
   }, delay);
 }
-
-// iOS fix: speechSynthesis pauses itself when called from setInterval.
-// Resume it every 10 s while the timer is running.
 function startSpeechKeepAlive() {
   stopSpeechKeepAlive();
   if (!IS_IOS) return;
@@ -593,29 +536,29 @@ function startSpeechKeepAlive() {
 function stopSpeechKeepAlive() {
   if (_speechTimer) { clearInterval(_speechTimer); _speechTimer = null; }
 }
+function fireSound(text) {
+  const snd = document.getElementById('sndIn').value;
+  if (snd === 'wood')    playWood();
+  if (snd === 'vibrate') playTap();
+  if (snd === 'voice')   speak(text);
+}
 
 // ── Timer UI ───────────────────────────────────────────────────
 function updateTimerUI() {
   const m = Math.floor(remain / 60), s = remain % 60;
   document.getElementById('timerDisp').textContent =
     String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-
-  // Ring progress (offset increases as time runs out)
   const offset = CIRCUMFERENCE * (1 - remain / totalSeconds);
   const ring = document.getElementById('ringProg');
   ring.style.strokeDashoffset = offset;
-
-  // Color: mode color → amber → red
   const pct = remain / totalSeconds;
   ring.style.stroke = pct > 0.5 ? MODE_META[currentMode].color
                     : pct > 0.2 ? '#d97706' : '#dc2626';
 }
-
 function updateSessionDisp() {
   const m = Math.floor(sessionElapsed / 60), s = sessionElapsed % 60;
   document.getElementById('sessionElapsedDisp').textContent =
     m + ':' + String(s).padStart(2,'0');
-  // Walk KM
   document.getElementById('sessionKm').textContent =
     (steps * STRIDE_M / 1000).toFixed(2);
 }
@@ -632,81 +575,101 @@ function showCue() {
   cueIdx++;
 }
 
-// ── Apple Health bridge (via Shortcuts URL scheme) ────────────
-// Direct HealthKit access is blocked in web apps by iOS.
-// We pass data to an Apple Shortcut named "Rehab Walk" which logs
-// the workout to Health. Shortcut must be pre-installed — see guide.
-let _lastWalkData = null;  // saved after each walk session
-
+// ── Apple Health bridge ───────────────────────────────────────
+let _lastWalkData = null;
 function sendToAppleHealth() {
   if (!_lastWalkData) return;
   if (!IS_IOS) { alert('Apple Health is only available on iPhone.'); return; }
-  const { steps, km, minutes } = _lastWalkData;
-  // Pass data as pipe-delimited text: steps|km|minutes
-  const payload = encodeURIComponent([steps, km, minutes].join('|'));
+  const { steps: s, km, minutes } = _lastWalkData;
+  const payload = encodeURIComponent([s, km, minutes].join('|'));
   window.location.href = 'shortcuts://run-shortcut?name=Rehab%20Walk&input=text&text=' + payload;
 }
-
-function showHealthButton(steps, km, minutes) {
-  _lastWalkData = { steps, km, minutes };
-  const btn  = document.getElementById('healthBtn');
-  const note = document.getElementById('healthNote');
-  if (IS_IOS) { btn.style.display = 'block'; note.style.display = 'block'; }
-  // On non-iOS: button stays hidden (Health not available)
+function showHealthButton(stepsVal, km, minutes) {
+  _lastWalkData = { steps: stepsVal, km, minutes };
+  if (IS_IOS) {
+    document.getElementById('healthBtn').style.display  = 'block';
+    document.getElementById('healthNote').style.display = 'block';
+  }
 }
 
-// Central sound dispatcher — handles all 3 modes correctly on iPhone
-function fireSound(text) {
-  const snd = document.getElementById('sndIn').value;
-  if (snd === 'wood')    playWood();
-  if (snd === 'vibrate') playTap();   // iOS: tap sound; Android: vibrate
-  if (snd === 'voice')   speak(text);
-}
-
-// ── Persist / restore ──────────────────────────────────────────
+// ── ★ Persist / restore (含 running、BPM、lastActive) ──────────
 function persist() {
   localStorage.setItem(SAVE_KEY, JSON.stringify({
-    remain, steps, currentMode, cueIdx, totalSeconds, setsCompleted, sessionElapsed
+    remain,
+    steps,
+    currentMode,
+    cueIdx,
+    totalSeconds,
+    setsCompleted,
+    sessionElapsed,
+    running,                                            // ★ 保存執行狀態
+    bpmVal: parseInt(document.getElementById('bpmIn').value) || DEFAULT_BPM, // ★ 保存 BPM
+    lastActive: Date.now()                              // ★ 最後活躍時間戳
   }));
 }
 
 function loadState() {
   const raw = localStorage.getItem(SAVE_KEY);
   if (!raw) return;
-  const s = JSON.parse(raw);
-  remain         = s.remain         || 180;
-  steps          = s.steps          || 0;
-  currentMode    = s.currentMode    || 'LEG';
-  cueIdx         = s.cueIdx         || 0;
-  totalSeconds   = s.totalSeconds   || 180;
-  setsCompleted  = s.setsCompleted  || 0;
-  sessionElapsed = s.sessionElapsed || 0;
-  document.getElementById('setsVal').textContent     = setsCompleted;
-  document.getElementById('setsDisplay').textContent = setsCompleted;
-  updateTimerUI(); updateSessionDisp();
+  try {
+    const s = JSON.parse(raw);
+    remain         = s.remain         || (DEFAULT_MINS * 60);
+    steps          = s.steps          || 0;
+    currentMode    = s.currentMode    || 'WALK';
+    cueIdx         = s.cueIdx         || 0;
+    totalSeconds   = s.totalSeconds   || (DEFAULT_MINS * 60);
+    setsCompleted  = s.setsCompleted  || 0;
+    sessionElapsed = s.sessionElapsed || 0;
+
+    // ★ 恢復 BPM 到輸入框
+    if (s.bpmVal) {
+      document.getElementById('bpmIn').value = s.bpmVal;
+    }
+
+    // ★ 如果計時器當時正在跑，計算離開期間秒數
+    if (s.running && s.lastActive) {
+      const elapsed = Math.floor((Date.now() - s.lastActive) / 1000);
+      if (elapsed > 0 && elapsed < 7200) { // 最多補 2 小時
+        remain         = Math.max(0, remain - elapsed);
+        sessionElapsed += elapsed;
+        if (s.currentMode === 'WALK') {
+          const bpm = s.bpmVal || DEFAULT_BPM;
+          steps += Math.round(elapsed * bpm / 60);
+        }
+      }
+      wasRunning = remain > 0; // ★ 標記需要在 onload 後恢復
+    }
+
+    // 恢復 minutes 輸入框
+    document.getElementById('minIn').value = Math.round(totalSeconds / 60);
+
+    document.getElementById('setsVal').textContent     = setsCompleted;
+    document.getElementById('setsDisplay').textContent = setsCompleted;
+    updateTimerUI();
+    updateSessionDisp();
+  } catch(e) {
+    console.warn('loadState error:', e);
+  }
 }
 
 function onMinChange() {
   if (!running) {
-    totalSeconds = (parseInt(document.getElementById('minIn').value) || 3) * 60;
+    totalSeconds = (parseInt(document.getElementById('minIn').value) || DEFAULT_MINS) * 60;
     remain = totalSeconds;
     updateTimerUI();
   }
 }
 
-// ── Start ──────────────────────────────────────────────────────
-function start() {
-  if (running) return;
-  initAudio(); running = true;
-  document.getElementById('hint').textContent = '🟢 Go! Session started.';
-  startSpeechKeepAlive(); // iOS: keep speechSynthesis alive in setInterval
+// ── ★ 統一啟動 intervals（start 和 visibilitychange 恢復共用）──
+function _startIntervals() {
+  clearInterval(timer); clearInterval(beatTimer);
 
   if (currentMode === 'WALK') {
-    const bpm = parseInt(document.getElementById('bpmIn').value) || 90;
+    const bpm = parseInt(document.getElementById('bpmIn').value) || DEFAULT_BPM;
     beatTimer = setInterval(() => {
       if (!running) return;
       steps++; updateSessionDisp(); persist();
-      fireSound('Step.'); // unified sound — works on iPhone for all 3 modes
+      fireSound('Step.');
     }, 60000 / bpm);
   }
 
@@ -714,37 +677,42 @@ function start() {
     if (!running) return;
     remain--; sessionElapsed++; persist();
     updateTimerUI(); updateSessionDisp();
-
-    const interval = parseInt(document.getElementById('bpmIn').value) || 15;
-    const elapsed  = totalSeconds - remain;
-    if (currentMode !== 'WALK' && remain > 0 && elapsed > 0 && elapsed % interval === 0) showCue();
-
+    const intervalVal = parseInt(document.getElementById('bpmIn').value) || 15;
+    const elapsed = totalSeconds - remain;
+    if (currentMode !== 'WALK' && remain > 0 && elapsed > 0 && elapsed % intervalVal === 0) showCue();
     if (remain <= 0) finish();
   }, 1000);
 }
 
+// ── Start ──────────────────────────────────────────────────────
+function start() {
+  if (running) return;
+  initAudio();
+  running = true;
+  document.getElementById('hint').textContent = '🟢 Go! Session started.';
+  startSpeechKeepAlive();
+  _startIntervals();
+}
+
 // ── Pause & Save ───────────────────────────────────────────────
-// BUG FIX: all modes now save to backend, not just WALK
 function pauseAndSave() {
   if (!running && sessionElapsed === 0 && steps === 0) return;
   running = false;
   clearInterval(timer); clearInterval(beatTimer);
   stopSpeechKeepAlive();
   window.speechSynthesis.cancel();
-
   const mins = Math.max(1, Math.round(sessionElapsed / 60));
   document.getElementById('hint').textContent = '⏳ Saving...';
-
   if (currentMode === 'WALK') {
-    const km       = (steps * STRIDE_M / 1000).toFixed(3);
-    const savedSteps = steps;   // capture before reset
+    const km         = (steps * STRIDE_M / 1000).toFixed(3);
+    const savedSteps = steps;
     const savedMins  = mins;
     google.script.run.withSuccessHandler(r => {
       const res = JSON.parse(r);
       steps = 0; sessionElapsed = 0; persist();
       document.getElementById('hint').textContent = '✅ Saved to Google Sheets!';
       showExAI(res.ai_advice);
-      showHealthButton(savedSteps, km, savedMins); // 🍎 reveal Health button
+      showHealthButton(savedSteps, km, savedMins);
       refreshStats();
     }).processData({
       sheetName:   'Walking_Log',
@@ -755,7 +723,6 @@ function pauseAndSave() {
       distance_km: km
     });
   } else {
-    // ← FIXED: exercise modes now actually save to Exercise_Log
     google.script.run.withSuccessHandler(r => {
       const res = JSON.parse(r);
       sessionElapsed = 0; persist();
@@ -764,7 +731,7 @@ function pauseAndSave() {
     }).processData({
       sheetName: 'Exercise_Log',
       userName:  userName(),
-      mode:      currentMode,   // ← FIXED: was 'DUMB', now 'DUMBBELL' (from selectMode)
+      mode:      currentMode,
       duration:  mins,
       sets:      setsCompleted,
       reps:      0,
@@ -775,20 +742,20 @@ function pauseAndSave() {
 
 // ── Reset ──────────────────────────────────────────────────────
 function reset() {
-  running = false;
+  running = false; wasRunning = false;
   clearInterval(timer); clearInterval(beatTimer);
   stopSpeechKeepAlive();
   window.speechSynthesis.cancel();
   localStorage.removeItem(SAVE_KEY);
-  steps = 0; cueIdx = 0; setsCompleted = 0; sessionElapsed = 0;
-  totalSeconds = (parseInt(document.getElementById('minIn').value) || 3) * 60;
+  steps = 0; cueIdx = 0; setsCompleted = 0; sessionElapsed = 0; hiddenAt = 0;
+  totalSeconds = (parseInt(document.getElementById('minIn').value) || DEFAULT_MINS) * 60;
   remain = totalSeconds;
   updateTimerUI(); updateSessionDisp();
   document.getElementById('setsVal').textContent     = '0';
   document.getElementById('setsDisplay').textContent = '0';
   document.getElementById('hint').textContent = 'Ready to Start';
   document.getElementById('ringProg').style.stroke = MODE_META[currentMode].color;
-  document.getElementById('exAiBox').style.display  = 'none';
+  document.getElementById('exAiBox').style.display   = 'none';
   document.getElementById('healthBtn').style.display  = 'none';
   document.getElementById('healthNote').style.display = 'none';
   _lastWalkData = null;
@@ -800,18 +767,48 @@ function finish() {
     document.getElementById('hint').textContent = '🎉 Session Complete! Great work!';
   }, 900);
 }
-
 function showExAI(text) {
   document.getElementById('exAiText').textContent = text;
   document.getElementById('exAiBox').style.display = 'block';
 }
+
+// ── ★ Page Visibility — iOS 省電/最小化恢復核心邏輯 ───────────
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'hidden') {
+    // 頁面進入背景：記錄時間戳，persist 會每秒更新 lastActive
+    if (running) {
+      hiddenAt = Date.now();
+      persist(); // 確保 running=true 已保存
+    }
+  } else {
+    // 頁面回到前景
+    if (running && hiddenAt > 0) {
+      const elapsed = Math.floor((Date.now() - hiddenAt) / 1000);
+      hiddenAt = 0;
+      if (elapsed > 0) {
+        remain         = Math.max(0, remain - elapsed);
+        sessionElapsed += elapsed;
+        if (currentMode === 'WALK') {
+          const bpm = parseInt(document.getElementById('bpmIn').value) || DEFAULT_BPM;
+          steps += Math.round(elapsed * bpm / 60);
+        }
+        updateTimerUI();
+        updateSessionDisp();
+        persist();
+        if (remain <= 0) { finish(); return; }
+      }
+      // iOS 會殺死 setInterval，重新啟動
+      _startIntervals();
+      document.getElementById('hint').textContent = '🔄 Resumed! Keep going!';
+    }
+  }
+});
 
 // ── Check-in ───────────────────────────────────────────────────
 function colorPainVal(v) {
   const el = document.getElementById('painVal');
   el.style.color = v >= 7 ? '#dc2626' : v >= 4 ? '#d97706' : '#16a34a';
 }
-
 function submitCheckin() {
   const btn = document.getElementById('checkinBtn');
   btn.textContent = 'Submitting...'; btn.disabled = true;
@@ -831,7 +828,6 @@ function submitCheckin() {
     notes:       document.getElementById('checkNotes').value
   });
 }
-
 function quickLogBP() {
   const s = document.getElementById('qbpSys').value;
   const d = document.getElementById('qbpDia').value;
@@ -855,7 +851,6 @@ function bpBadge(s, d) {
             :                        { text:'✅ Normal',        bg:'#dcfce7', fg:'#16a34a' };
   return `<span class="bp-badge" style="background:${cfg.bg};color:${cfg.fg}">${cfg.text}</span>`;
 }
-
 const MODE_COLORS = { LEG:'#16a34a',CORE:'#2563eb',SHOULDER:'#ea580c',WALK:'#7c3aed',DUMBBELL:'#0d9488' };
 const MODE_ZH     = { LEG:'Leg Lift',CORE:'Core',SHOULDER:'Shoulder Y',WALK:'Walk',DUMBBELL:'Dumbbell' };
 
@@ -866,24 +861,16 @@ function refreshStats() {
       document.getElementById('aiInsightBox').textContent = 'Failed to load — please check spreadsheet settings.';
       return;
     }
-
-    // Summary cards
     document.getElementById('sTodayMin').textContent = data.todayTotalMin  || 0;
     document.getElementById('sTodayKm').textContent  = data.todayKm        || '0.00';
     document.getElementById('sWeekMin').textContent  = data.weekTotalMin   || 0;
     document.getElementById('totalKm').textContent   = data.todayKm        || '0.00';
-
-    // BP + Pain status
     const bp = data.latestBP;
     document.getElementById('latestBPVal').textContent = bp ? `${bp.s}/${bp.d}` : '--/--';
     document.getElementById('bpBadgeWrap').innerHTML  = bp ? bpBadge(bp.s, bp.d) : '';
     if (data.latestPain   !== null) document.getElementById('latestPain').textContent   = data.latestPain;
     if (data.latestEnergy !== null) document.getElementById('latestEnergy').textContent = data.latestEnergy;
-
-    // AI insight
     document.getElementById('aiInsightBox').textContent = data.aiInsight || '--';
-
-    // 7-day exercise chart
     const exCtx = document.getElementById('exChart').getContext('2d');
     if (charts.ex) charts.ex.destroy();
     charts.ex = new Chart(exCtx, {
@@ -904,8 +891,6 @@ function refreshStats() {
         }
       }
     });
-
-    // Pain + energy trend chart
     google.script.run.withSuccessHandler(trend => {
       const painCtx = document.getElementById('painChart').getContext('2d');
       if (charts.pain) charts.pain.destroy();
@@ -925,8 +910,6 @@ function refreshStats() {
         }
       });
     }).getPainTrend();
-
-    // Per-mode breakdown
     const modes = data.modeMinsWeek || {};
     const entries = Object.entries(modes).filter(([k,v]) => k !== 'UNKNOWN' && v > 0);
     const bd = document.getElementById('modeBreakdown');
@@ -941,25 +924,42 @@ function refreshStats() {
   }).getStats();
 }
 
-// ── Init ───────────────────────────────────────────────────────
+// ── ★ Init — 含 localStorage 恢復 & 計時器自動重啟 ────────────
 window.onload = function() {
   document.getElementById('headerName').textContent = userName() + ' Chen';
   updateSlotBadge();
   setInterval(updateSlotBadge, 60000);
+
+  // 先從 localStorage 恢復狀態（含計算離開時間差）
   loadState();
-  // Apply saved mode visuals
+
+  // 套用 mode 外觀
   const meta = MODE_META[currentMode];
   document.getElementById('modeTip').textContent = meta.tip;
   document.getElementById('ringProg').style.stroke = meta.color;
   document.getElementById('timerModeLbl').textContent = meta.label;
-  // Mark active button
+
+  // 亮起對應 mode 按鈕
   document.querySelectorAll('.btn-mode').forEach(b =>
     b.classList.toggle('active', b.dataset.mode === currentMode)
   );
+
   // Walk-specific UI
   const isWalk = currentMode === 'WALK';
+  document.getElementById('labelBpmInt').textContent = isWalk ? 'BPM' : 'Interval(s)';
   document.getElementById('setCounterRow').style.display = isWalk ? 'none' : 'flex';
   document.getElementById('walkTodayRow').style.display  = isWalk ? 'block' : 'none';
+  document.getElementById('walkKmItem').style.visibility  = isWalk ? 'visible' : 'hidden';
+  document.getElementById('setsItem').style.visibility    = isWalk ? 'hidden' : 'visible';
+
+  // ★ 如果之前計時器在跑（頁面被完全重新載入），自動恢復
+  if (wasRunning && remain > 0) {
+    running = true;
+    initAudio();
+    startSpeechKeepAlive();
+    _startIntervals();
+    document.getElementById('hint').textContent = '🔄 Resumed! Keep going!';
+  }
 };
 </script>
 </body>
