@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -490,27 +491,43 @@ function initAudio() {
 }
 function playWood() {
   if (!audioCtx) return;
-  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.connect(g); g.connect(audioCtx.destination);
-  o.frequency.setValueAtTime(450, audioCtx.currentTime);
-  o.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-  g.gain.setValueAtTime(0.28, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
-  o.start(); o.stop(audioCtx.currentTime + 0.1);
+  // ★ iOS 省電後 AudioContext 被暫停 → resume 後再播
+  const _doWood = () => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.setValueAtTime(450, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+    g.gain.setValueAtTime(0.28, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+    o.start(); o.stop(audioCtx.currentTime + 0.1);
+  };
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().then(_doWood).catch(() => {});
+  } else {
+    _doWood();
+  }
 }
 function playTap() {
   if (IS_IOS) {
     if (!audioCtx) return;
-    [0, 0.11].forEach(delay => {
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.connect(g); g.connect(audioCtx.destination);
-      o.type = 'square';
-      o.frequency.setValueAtTime(900, audioCtx.currentTime + delay);
-      g.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.055);
-      o.start(audioCtx.currentTime + delay);
-      o.stop(audioCtx.currentTime + delay + 0.06);
-    });
+    // ★ 同樣先確保 AudioContext 已 running
+    const _doTap = () => {
+      [0, 0.11].forEach(delay => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = 'square';
+        o.frequency.setValueAtTime(900, audioCtx.currentTime + delay);
+        g.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.055);
+        o.start(audioCtx.currentTime + delay);
+        o.stop(audioCtx.currentTime + delay + 0.06);
+      });
+    };
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(_doTap).catch(() => {});
+    } else {
+      _doTap();
+    }
   } else {
     if (navigator.vibrate) navigator.vibrate(200);
   }
@@ -772,6 +789,15 @@ function showExAI(text) {
   document.getElementById('exAiBox').style.display = 'block';
 }
 
+// ── ★ iOS 音效解鎖：任何 tap 都嘗試喚醒 AudioContext ───────────
+// iOS 省電 / 背景後 AudioContext 會被暫停，visibilitychange 不算 user gesture，
+// 但 touchstart 算 → 用戶一碰螢幕就保證音效恢復。
+document.addEventListener('touchstart', function() {
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}, { passive: true });
+
 // ── ★ Page Visibility — iOS 省電/最小化恢復核心邏輯 ───────────
 document.addEventListener('visibilitychange', function() {
   if (document.visibilityState === 'hidden') {
@@ -797,6 +823,12 @@ document.addEventListener('visibilitychange', function() {
         persist();
         if (remain <= 0) { finish(); return; }
       }
+      // ★ iOS AudioContext 背景後暫停 → 主動喚醒
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      // ★ Voice 模式：重啟 speech keep-alive（iOS 背景後會停止）
+      startSpeechKeepAlive();
       // iOS 會殺死 setInterval，重新啟動
       _startIntervals();
       document.getElementById('hint').textContent = '🔄 Resumed! Keep going!';
@@ -956,9 +988,14 @@ window.onload = function() {
   if (wasRunning && remain > 0) {
     running = true;
     initAudio();
+    // ★ iOS 重開後 AudioContext 可能 suspended，嘗試喚醒
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
     startSpeechKeepAlive();
     _startIntervals();
-    document.getElementById('hint').textContent = '🔄 Resumed! Keep going!';
+    // ★ 提示用戶點一下螢幕確保音效完全解鎖（iOS 安全策略）
+    document.getElementById('hint').textContent = '🔄 Resumed! Tap screen to restore sound 🔊';
   }
 };
 </script>
