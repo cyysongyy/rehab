@@ -429,6 +429,36 @@ let hiddenAt       = 0;       // ★ 背景時記錄時間戳
 // ── Helpers ────────────────────────────────────────────────────
 const userName = () => localStorage.getItem('rehab_name') || 'Young';
 
+// ── ★ Health App bridge ───────────────────────────────────────
+// 這個頁面在 GitHub Pages 上沒有 google.script.run（那是 Apps Script 專用），
+// 所以存檔會卡在「Saving…」。以下判斷是否有後端；沒有就走本機模式，
+// 並把訓練/生理數據橋接到外層 LifeSpan 健康 App（同源 postMessage + 共用 localStorage）。
+const HAS_GS = (typeof google !== 'undefined' && google.script && google.script.run);
+const HEALTH_LOG_KEY = 'lifespan_walk_log';
+function _pushHealthLog(entry){
+  try{
+    const arr = JSON.parse(localStorage.getItem(HEALTH_LOG_KEY) || '[]');
+    arr.push(entry);
+    while(arr.length > 500) arr.shift();
+    localStorage.setItem(HEALTH_LOG_KEY, JSON.stringify(arr));
+  }catch(e){}
+}
+function _postHealth(msg){
+  try{ if(window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); }catch(e){}
+}
+function bridgeWalkToHealth(stepsVal, km, minutes){
+  const entry = { source:'rehab', type:'walk', v:1, date:new Date().toISOString(),
+                  steps:Number(stepsVal)||0, km:Number(km)||0, minutes:Number(minutes)||0,
+                  bpm:parseInt(document.getElementById('bpmIn')?.value)||DEFAULT_BPM, mode:'WALK', user:userName() };
+  _postHealth(entry); _pushHealthLog(entry);
+}
+function bridgeVitalsToHealth(o){
+  const entry = { source:'rehab', type:'vitals', v:1, date:new Date().toISOString(),
+                  sbp:o.sbp?Number(o.sbp):null, dbp:o.dbp?Number(o.dbp):null, pulse:o.pulse?Number(o.pulse):null,
+                  pain:o.pain!=null?Number(o.pain):null, energy:o.energy!=null?Number(o.energy):null, user:userName() };
+  _postHealth(entry); _pushHealthLog(entry);
+}
+
 function getCurrentSlot() {
   const t = new Date().getHours() * 60 + new Date().getMinutes();
   if (t >= 300  && t < 330)  return '💧 Water Therapy 05:00–05:30';
@@ -724,28 +754,34 @@ function pauseAndSave() {
     const km         = (steps * STRIDE_M / 1000).toFixed(3);
     const savedSteps = steps;
     const savedMins  = mins;
-    google.script.run.withSuccessHandler(r => {
-      const res = JSON.parse(r);
+    bridgeWalkToHealth(savedSteps, km, savedMins);   // ★ 一律橋接到健康 App（同源）
+    const doneWalk = (res) => {
       steps = 0; sessionElapsed = 0; persist();
-      document.getElementById('hint').textContent = '✅ Saved to Google Sheets!';
-      showExAI(res.ai_advice);
+      document.getElementById('hint').textContent = HAS_GS ? '✅ Saved to Google Sheets!' : '✅ 已同步到健康 App！';
+      try{ showExAI(JSON.parse(res).ai_advice); }catch(e){}
       showHealthButton(savedSteps, km, savedMins);
       refreshStats();
-    }).processData({
-      sheetName:   'Walking_Log',
-      userName:    userName(),
-      mode:        'WALK',
-      duration:    mins,
-      steps:       savedSteps,
-      distance_km: km
-    });
+    };
+    if (HAS_GS) {
+      google.script.run.withSuccessHandler(doneWalk).processData({
+        sheetName:   'Walking_Log',
+        userName:    userName(),
+        mode:        'WALK',
+        duration:    mins,
+        steps:       savedSteps,
+        distance_km: km
+      });
+    } else {
+      doneWalk('{"ai_advice":"（本機模式）本次走路 ' + savedSteps + ' 步、約 ' + km + ' 公里、' + savedMins + ' 分鐘，已同步到健康 App。此頁未連 Google Sheets 後端。"}');
+    }
   } else {
-    google.script.run.withSuccessHandler(r => {
-      const res = JSON.parse(r);
+    const doneEx = (res) => {
       sessionElapsed = 0; persist();
-      document.getElementById('hint').textContent = '✅ Saved to Google Sheets!';
-      showExAI(res.ai_advice);
-    }).processData({
+      document.getElementById('hint').textContent = HAS_GS ? '✅ Saved to Google Sheets!' : '✅ 已記錄（本機模式）';
+      try{ showExAI(JSON.parse(res).ai_advice); }catch(e){}
+    };
+    if (!HAS_GS) { doneEx('{"ai_advice":"（本機模式）已記錄本次訓練 ' + mins + ' 分鐘。此頁未連 Google Sheets 後端。"}'); return; }
+    google.script.run.withSuccessHandler(doneEx).processData({
       sheetName: 'Exercise_Log',
       userName:  userName(),
       mode:      currentMode,
@@ -844,12 +880,7 @@ function colorPainVal(v) {
 function submitCheckin() {
   const btn = document.getElementById('checkinBtn');
   btn.textContent = 'Submitting...'; btn.disabled = true;
-  google.script.run.withSuccessHandler(r => {
-    const res = JSON.parse(r);
-    document.getElementById('checkinAiText').textContent = res.ai_advice;
-    document.getElementById('checkinAiBox').style.display = 'block';
-    btn.textContent = '✅ Submit & Get AI Advice'; btn.disabled = false;
-  }).processData({
+  const payload = {
     sheetName:   'Daily_Assessment',
     userName:    userName(),
     morningPain: document.getElementById('painSlider').value,
@@ -858,18 +889,30 @@ function submitCheckin() {
     bpDiastolic: document.getElementById('bpDia').value   || 0,
     pulse:       document.getElementById('bpPulse').value || 0,
     notes:       document.getElementById('checkNotes').value
-  });
+  };
+  // ★ 橋接生理數據到健康 App（血壓/心率會進 Health 的檢驗數據庫）
+  bridgeVitalsToHealth({ sbp:payload.bpSystolic, dbp:payload.bpDiastolic, pulse:payload.pulse,
+                         pain:payload.morningPain, energy:payload.energyScore });
+  const doneCk = (r) => {
+    try{ document.getElementById('checkinAiText').textContent = JSON.parse(r).ai_advice; }catch(e){}
+    document.getElementById('checkinAiBox').style.display = 'block';
+    btn.textContent = '✅ Submit & Get AI Advice'; btn.disabled = false;
+  };
+  if (!HAS_GS) { doneCk('{"ai_advice":"（本機模式）已記錄今日回報，血壓/心率已同步到健康 App。此頁未連 Google Sheets 後端。"}'); return; }
+  google.script.run.withSuccessHandler(doneCk).processData(payload);
 }
 function quickLogBP() {
   const s = document.getElementById('qbpSys').value;
   const d = document.getElementById('qbpDia').value;
   const p = document.getElementById('qbpPulse').value;
   if (!s || !d) { alert('Please enter blood pressure values.'); return; }
-  google.script.run.withSuccessHandler(r => {
-    const res = JSON.parse(r);
-    document.getElementById('bpAiText').textContent = res.ai_advice;
+  bridgeVitalsToHealth({ sbp:s, dbp:d, pulse:p });   // ★ 血壓/心率 → 健康 App 檢驗數據庫
+  const doneBP = (r) => {
+    try{ document.getElementById('bpAiText').textContent = JSON.parse(r).ai_advice; }catch(e){}
     document.getElementById('bpAiBox').style.display = 'block';
-  }).logBP({ userName: userName(), systolic: s, diastolic: d, pulse: p, context: 'Quick log' });
+  };
+  if (!HAS_GS) { doneBP('{"ai_advice":"（本機模式）血壓 ' + s + '/' + d + ' 已同步到健康 App。此頁未連 Google Sheets 後端。"}'); return; }
+  google.script.run.withSuccessHandler(doneBP).logBP({ userName: userName(), systolic: s, diastolic: d, pulse: p, context: 'Quick log' });
 }
 
 // ── Stats / Dashboard ──────────────────────────────────────────
@@ -886,7 +929,57 @@ function bpBadge(s, d) {
 const MODE_COLORS = { LEG:'#16a34a',CORE:'#2563eb',SHOULDER:'#ea580c',WALK:'#7c3aed',DUMBBELL:'#0d9488' };
 const MODE_ZH     = { LEG:'Leg Lift',CORE:'Core',SHOULDER:'Shoulder Y',WALK:'Walk',DUMBBELL:'Dumbbell' };
 
+function renderLocalStats() {
+  // 本機模式：從共用的 walk log 計算統計（同時也是同步給健康 App 的資料）
+  let log = [];
+  try{ log = JSON.parse(localStorage.getItem(HEALTH_LOG_KEY) || '[]'); }catch(e){}
+  const walks  = log.filter(x => x && x.type === 'walk');
+  const vitals = log.filter(x => x && x.type === 'vitals');
+  const dayKey = d => new Date(d).toISOString().slice(0,10);
+  const today  = new Date().toISOString().slice(0,10);
+  const todayWalks = walks.filter(w => dayKey(w.date) === today);
+  const todayKm  = todayWalks.reduce((a,w)=>a+(+w.km||0),0);
+  const todayMin = todayWalks.reduce((a,w)=>a+(+w.minutes||0),0);
+  const weekAgo  = Date.now() - 7*864e5;
+  const weekMin  = walks.filter(w=>new Date(w.date).getTime()>=weekAgo).reduce((a,w)=>a+(+w.minutes||0),0);
+  document.getElementById('sTodayMin').textContent = todayMin;
+  document.getElementById('sTodayKm').textContent  = todayKm.toFixed(2);
+  document.getElementById('sWeekMin').textContent  = weekMin;
+  document.getElementById('totalKm').textContent   = todayKm.toFixed(2);
+  const lastBP = [...vitals].reverse().find(v => v.sbp && v.dbp);
+  document.getElementById('latestBPVal').textContent = lastBP ? (lastBP.sbp+'/'+lastBP.dbp) : '--/--';
+  document.getElementById('bpBadgeWrap').innerHTML   = lastBP ? bpBadge(lastBP.sbp, lastBP.dbp) : '';
+  const lastPain   = [...vitals].reverse().find(v => v.pain   != null);
+  const lastEnergy = [...vitals].reverse().find(v => v.energy != null);
+  if (lastPain)   document.getElementById('latestPain').textContent   = lastPain.pain;
+  if (lastEnergy) document.getElementById('latestEnergy').textContent = lastEnergy.energy;
+  // 7 天長條圖
+  const labels=[], exMins=[], walkKm=[];
+  for (let i=6;i>=0;i--){ const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);
+    labels.push(d.slice(5));
+    const dw=walks.filter(w=>dayKey(w.date)===d);
+    exMins.push(dw.reduce((a,w)=>a+(+w.minutes||0),0));
+    walkKm.push(+dw.reduce((a,w)=>a+(+w.km||0),0).toFixed(2));
+  }
+  try{
+    const exCtx=document.getElementById('exChart').getContext('2d');
+    if(charts.ex) charts.ex.destroy();
+    charts.ex=new Chart(exCtx,{type:'bar',data:{labels,datasets:[
+      {label:'Walk Min',data:exMins,backgroundColor:'#93c5fd',borderRadius:6},
+      {label:'Walk KM',data:walkKm,backgroundColor:'#a7f3d0',borderRadius:6,yAxisID:'km'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'min',font:{size:10}}},
+        km:{beginAtZero:true,position:'right',title:{display:true,text:'km',font:{size:10}},grid:{drawOnChartArea:false}}}}});
+  }catch(e){}
+  document.getElementById('aiInsightBox').textContent =
+    walks.length ? ('本機模式：近 7 天走路共 ' + weekMin + ' 分鐘；今日 ' + todayKm.toFixed(2) + ' 公里。資料已同步到健康 App，可在其中看完整趨勢。')
+                 : '尚無走路紀錄。到 Training 分頁選 Walk Beat 開始，存檔後統計就會出現，並同步到健康 App。';
+  document.getElementById('modeBreakdown').innerHTML =
+    weekMin ? ('<span class="mode-pill" style="background:#7c3aed1a;color:#7c3aed">Walk ' + weekMin + ' min</span>') :
+    '<span style="color:#94a3b8;font-size:13px">No data this week yet.</span>';
+}
 function refreshStats() {
+  if (!HAS_GS) { renderLocalStats(); return; }   // ★ 無 Apps Script 後端 → 本機統計
   document.getElementById('aiInsightBox').textContent = 'Loading...';
   google.script.run.withSuccessHandler(data => {
     if (!data || data.error) {
